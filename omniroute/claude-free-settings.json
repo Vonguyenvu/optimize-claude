@@ -1,0 +1,14 @@
+{
+  "enforceAvailableModels": true,
+  "availableModels": [
+    "free-code",
+    "ofm/deepseek-v4.1-flash-free",
+    "ofm/deepseek-v4-flash-free",
+    "ofm/mimo-v2.6-flash-free",
+    "ofm/big-pickle",
+    "ofm/nemotron-3.5-super-vl-free",
+    "ofm/combo:recommended-free",
+    "auto/best-coding",
+    "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free"
+  ]
+}
