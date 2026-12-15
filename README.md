@@ -1,13 +1,13 @@
-# dotfiles (Claude Code setup, Windows + Ubuntu)
+# optimize-claude (Claude Code setup, Windows + Ubuntu)
 
 Máy mới — Windows:
 ```powershell
-git clone https://github.com/Vonguyenvu/dotfiles $HOME\dotfiles
+git clone https://github.com/Vonguyenvu/optimize-claude $HOME\dotfiles
 powershell -ExecutionPolicy Bypass -File $HOME\dotfiles\bootstrap.ps1
 ```
 Máy mới — Ubuntu (repo nằm chỗ khác thì script tự tạo link `~/dotfiles`):
 ```bash
-git clone https://github.com/Vonguyenvu/dotfiles ~/dotfiles
+git clone https://github.com/Vonguyenvu/optimize-claude ~/dotfiles
 bash ~/dotfiles/bootstrap.sh
 ```
 Cập nhật máy đã cài: `git -C ~/dotfiles pull` (hooks/tools/CLAUDE.md có hiệu lực ngay).

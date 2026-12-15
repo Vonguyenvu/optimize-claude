@@ -1,5 +1,5 @@
 # Bootstrap / re-sync the Claude Code setup on a Windows machine. Safe to re-run.
-#   git clone https://github.com/Vonguyenvu/dotfiles $HOME\dotfiles; powershell -ExecutionPolicy Bypass -File $HOME\dotfiles\bootstrap.ps1
+#   git clone https://github.com/Vonguyenvu/optimize-claude $HOME\dotfiles; powershell -ExecutionPolicy Bypass -File $HOME\dotfiles\bootstrap.ps1
 param([switch]$SkipInstall, [switch]$SkipOmniRoute)
 
 $ErrorActionPreference = 'Stop'

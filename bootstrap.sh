@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Bootstrap / re-sync the Claude Code setup on Ubuntu (Linux counterpart of bootstrap.ps1). Safe to re-run.
-#   git clone https://github.com/Vonguyenvu/dotfiles ~/dotfiles && bash ~/dotfiles/bootstrap.sh [--skip-install] [--skip-omniroute]
+#   git clone https://github.com/Vonguyenvu/optimize-claude ~/dotfiles && bash ~/dotfiles/bootstrap.sh [--skip-install] [--skip-omniroute]
 set -euo pipefail
 skip_install=; skip_omni=
 for a in "$@"; do
