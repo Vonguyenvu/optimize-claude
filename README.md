@@ -1,4 +1,4 @@
-# optimize-claude (Claude Code setup, Windows + Ubuntu)
+# optimize-claude (Claude Code setup)
 
 Máy mới — Windows:
 ```powershell
