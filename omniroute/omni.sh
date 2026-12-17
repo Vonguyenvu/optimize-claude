@@ -109,7 +109,7 @@ initialize_free() {
     [ -d "$ofm" ] && ofm_code='ofm/deepseek-v4.1-flash-free,ofm/mimo-v2.6-flash-free,ofm/deepseek-v4-flash-free,ofm/nemotron-3.5-super-vl-free,ofm/big-pickle,'
     [ -d "$ofm" ] && ofm_chat='ofm/deepseek-v4.1-flash-free,ofm/mimo-v2.6-flash-free,'
     local -A want=(
-        [free-code]="${ofm_code}openrouter/nvidia/nemotron-3-ultra-550b-a55b:free,openrouter/nvidia/nemotron-3.5-super-vl:free,gemini/gemini-3-flash-preview,gemini/gemini-3.1-flash-lite"
+        [free-code]="${ofm_code}openrouter/z-ai/glm-5.3:free,openrouter/recursive/flint-v1.1:free,openrouter/nvidia/nemotron-3-ultra-550b-a55b:free,openrouter/nvidia/nemotron-3.5-super-vl:free,gemini/gemini-3-flash-preview,gemini/gemini-3.1-flash-lite"
         [free-chat]="${ofm_chat}cfp/openai/gpt-oss-120b,cfp/deepseek-ai/deepseek-v4-pro-0813,cfp/zai-org/glm-5.2,cfp/moonshotai/kimi-k2.7-code"
     )
     # combo list doesn't show models and there is no update: a stamp of the wanted lists triggers delete+recreate on change
