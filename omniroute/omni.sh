@@ -109,7 +109,7 @@ initialize_free() {
     [ -d "$ofm" ] && ofm_code='ofm/deepseek-v4.1-flash-free,ofm/mimo-v2.6-flash-free,ofm/deepseek-v4-flash-free,ofm/nemotron-3.5-super-vl-free,ofm/big-pickle,'
     [ -d "$ofm" ] && ofm_chat='ofm/deepseek-v4.1-flash-free,ofm/mimo-v2.6-flash-free,'
     local -A want=(
-        [free-code]="${ofm_code}openrouter/nvidia/nemotron-3-ultra-550b-a55b:free,openrouter/nvidia/nemotron-3.5-super-vl:free,ddgw/mistral-small-2603"
+        [free-code]="${ofm_code}openrouter/nvidia/nemotron-3-ultra-550b-a55b:free,openrouter/nvidia/nemotron-3.5-super-vl:free,ddgw/mistral-small-2603,gemini/gemini-3-flash-preview,gemini/gemini-3.1-flash-lite"
         [free-chat]="${ofm_chat}cfp/openai/gpt-oss-120b,cfp/deepseek-ai/deepseek-v4-pro-0813,cfp/zai-org/glm-5.2,cfp/moonshotai/kimi-k2.7-code"
     )
     # combo list doesn't show models and there is no update: a stamp of the wanted lists triggers delete+recreate on change
@@ -166,9 +166,9 @@ case $cmd in
         # which must not be a Claude id OmniRoute can't route
         export ANTHROPIC_MODEL=${OMNI_MODEL:-free-code}
         export CLAUDE_CODE_MAX_CONTEXT_TOKENS=${CLAUDE_CODE_MAX_CONTEXT_TOKENS:-128000}
-        export ANTHROPIC_DEFAULT_OPUS_MODEL=${ANTHROPIC_DEFAULT_OPUS_MODEL:-free-code}
-        export ANTHROPIC_DEFAULT_SONNET_MODEL=${ANTHROPIC_DEFAULT_SONNET_MODEL:-free-code}
-        export ANTHROPIC_DEFAULT_HAIKU_MODEL=${ANTHROPIC_DEFAULT_HAIKU_MODEL:-free-code}
+        export ANTHROPIC_DEFAULT_OPUS_MODEL=${ANTHROPIC_DEFAULT_OPUS_MODEL:-${OMNI_MODEL:-free-code}}
+        export ANTHROPIC_DEFAULT_SONNET_MODEL=${ANTHROPIC_DEFAULT_SONNET_MODEL:-${OMNI_MODEL:-free-code}}
+        export ANTHROPIC_DEFAULT_HAIKU_MODEL=${ANTHROPIC_DEFAULT_HAIKU_MODEL:-${OMNI_MODEL:-free-code}}
         # Lean prompt only for delegated `-p` runs (not --bare: it drops Write/Glob/Grep); OMNI_FULL=1 = full prompt.
         print=
         for a in "$@"; do case $a in -p | --print) print=1 ;; esac; done
