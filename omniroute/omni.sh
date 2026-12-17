@@ -67,7 +67,7 @@ EOF
 import json, os, sys
 s = json.load(open(sys.argv[1], encoding='utf-8'))
 o = json.load(open(sys.argv[2], encoding='utf-8')) if os.path.exists(sys.argv[2]) else {}
-for k in ('hooks', 'enabledPlugins', 'extraKnownMarketplaces', 'theme'):
+for k in ('hooks', 'enabledPlugins', 'extraKnownMarketplaces', 'theme', 'statusLine'):
     if s.get(k) is not None:
         o[k] = s[k]
 json.dump(o, open(sys.argv[2], 'w', encoding='utf-8'), indent=2)

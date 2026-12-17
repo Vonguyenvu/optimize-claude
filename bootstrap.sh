@@ -62,7 +62,7 @@ step 'Link ~/.claude/{hooks,tools} -> dotfiles (git pull updates them live)'
 mkdir -p "$claude_dir"
 for d in hooks tools; do link "$claude_dir/$d" "$repo/claude/$d"; done
 # NTFS/exFAT clones or git without the x bit: make the Linux entry points runnable
-chmod +x "$repo"/bin/omni "$repo"/bin/claude-free "$repo"/omniroute/omni.sh "$repo"/claude/hooks/graphify-auto.sh "$repo"/bootstrap.sh 2>/dev/null || true
+chmod +x "$repo"/bin/omni "$repo"/bin/claude-free "$repo"/omniroute/omni.sh "$repo"/claude/hooks/graphify-auto.sh "$repo"/claude/statusline.sh "$repo"/bootstrap.sh 2>/dev/null || true
 
 step 'CLAUDE.md -> import from dotfiles'
 md="$claude_dir/CLAUDE.md"
@@ -93,6 +93,8 @@ hooks = cur.setdefault('hooks', {})
 for ev, groups in base['hooks'].items():
     keep = [g for g in hooks.get(ev, []) if not any('graphify-auto.' in h.get('command', '') for h in g.get('hooks', []))]
     hooks[ev] = keep + groups
+# status line script lives in dotfiles; setdefault keeps a statusLine the user set themselves
+cur.setdefault('statusLine', {'type': 'command', 'command': os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), 'statusline.sh')})
 json.dump(cur, open(p, 'w', encoding='utf-8'), indent=2)
 EOF
 
